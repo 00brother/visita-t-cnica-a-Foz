@@ -3,121 +3,982 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Galeria · Tour Gastronômico 3ºA | Escola Unidade Polo</title>
+<title>Turma do 3ºA explora inovação, cultura e gastronomia em Foz do Iguaçu | Escola Unidade Polo</title>
 <style>
   :root {
     --azul: #0B4F9C;
     --azul-escuro: #083A73;
+    --azul-claro: #E8F1FB;
     --amarelo: #FFD400;
+    --amarelo-escuro: #F2B705;
+    --branco: #FFFFFF;
     --texto: #1A1A1A;
     --cinza: #5F6368;
     --borda: #E6E6E6;
     --fundo: #F5F7FA;
   }
+
   * { box-sizing: border-box; }
+
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: var(--fundo);
+    background: var(--branco);
     color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 30px 20px 60px; }
-  a.voltar {
-    display: inline-block;
-    margin-bottom: 18px;
+
+  .container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ================= LOGO (usada no rodapé) ================= */
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .logo-mark {
+    width: 48px;
+    height: 48px;
+    background: var(--azul);
+    border-radius: 12px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: var(--branco);
+    font-size: 27px;
+    font-weight: 900;
+    overflow: hidden;
+    box-shadow: inset 0 -7px 0 var(--amarelo);
+  }
+
+  .logo-mark::after {
+    content: "";
+    position: absolute;
+    right: -12px;
+    bottom: -12px;
+    width: 30px;
+    height: 30px;
+    background: var(--amarelo);
+    transform: rotate(45deg);
+  }
+
+  .logo-mark span { position: relative; z-index: 1; }
+
+  .logo-type strong {
+    display: block;
     color: var(--azul);
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -0.7px;
+  }
+
+  .logo-type small {
+    display: block;
+    margin-top: 3px;
+    color: var(--amarelo-escuro);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.28em;
+  }
+
+  /* ================= HEADER ESTILO G1 ================= */
+  .g1-header {
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .g1-top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+  }
+
+  .g1-menu-btn,
+  .g1-search-btn {
+    border: 0;
+    background: transparent;
+    color: var(--azul-escuro);
+    font: inherit;
     font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .g1-menu-btn { justify-self: start; }
+
+  .g1-search-btn {
+    justify-self: end;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    justify-content: center;
+    background: var(--fundo);
+  }
+
+  .g1-menu-btn:hover,
+  .g1-search-btn:hover { color: var(--azul); }
+
+  .g1-menu-btn svg,
+  .g1-search-btn svg { width: 22px; height: 22px; }
+
+  /* LOGO CENTRALIZADA */
+  .g1-logo {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .g1-logo-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--azul);
+    color: var(--branco);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    font-weight: 900;
+    box-shadow: inset 0 -8px 0 var(--amarelo);
+  }
+
+  .g1-logo-type strong {
+    display: block;
+    color: var(--azul);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.8px;
+  }
+
+  .g1-logo-type small {
+    display: block;
+    margin-top: 3px;
+    color: var(--amarelo-escuro);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.28em;
+  }
+
+  /* MENU ABAIXO, ESTILO G1 */
+  .g1-nav { border-top: 1px solid var(--borda); }
+
+  .g1-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 26px;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .g1-nav ul::-webkit-scrollbar { display: none; }
+
+  .g1-nav a {
+    display: block;
+    padding: 13px 0;
+    color: #333;
     text-decoration: none;
     font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
   }
-  a.voltar:hover { color: var(--amarelo); }
-  h1 {
-    font-size: clamp(26px, 4vw, 38px);
-    color: var(--azul-escuro);
-    margin: 0 0 8px;
-    letter-spacing: -0.8px;
-    line-height: 1.1;
-  }
-  .sub { color: var(--cinza); font-size: 16px; margin: 0 0 34px; }
-  section {
-    margin-bottom: 44px;
-    scroll-margin-top: 20px;
-    background: #fff;
-    padding: 20px 22px;
-    border-radius: 8px;
-    border-top: 4px solid var(--amarelo);
-  }
-  section h2 {
-    font-size: 22px;
+
+  .g1-nav a:hover,
+  .g1-nav a.active {
     color: var(--azul);
-    border-left: 5px solid var(--amarelo);
-    padding-left: 12px;
-    margin: 0 0 6px;
-    line-height: 1.25;
+    border-bottom-color: var(--amarelo);
   }
-  section p { color: #444; font-size: 15px; margin: 0 0 16px; }
-  .grid {
+
+  /* ================= LAYOUT ================= */
+  .layout {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 44px;
+    padding-top: 30px;
+    padding-bottom: 50px;
   }
-  .foto {
-    aspect-ratio: 4 / 3;
+
+  /* ================= ARTIGO ================= */
+  .breadcrumb {
+    font-size: 12px;
+    color: var(--cinza);
+    margin-bottom: 16px;
+  }
+
+  .breadcrumb a {
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .kicker {
+    display: inline-block;
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+    padding: 6px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4.6vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -1.1px;
+    margin: 14px 0 16px;
+    color: var(--texto);
+  }
+
+  .subhead {
+    font-size: 18px;
+    line-height: 1.55;
+    color: #444;
+    margin: 0 0 20px;
+  }
+
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    padding: 12px 0;
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+    font-size: 13px;
+    color: var(--cinza);
+    margin-bottom: 18px;
+  }
+
+  .byline strong { color: var(--texto); }
+
+  .share {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .share a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--fundo);
+    color: var(--azul);
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 12px;
+    transition: 0.2s;
+  }
+
+  .share a:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+  }
+
+  /* ================= FOTOS ================= */
+  figure { margin: 0 0 26px; }
+
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
     border-radius: 8px;
     border: 1px solid #D8DEE6;
     background:
       repeating-linear-gradient(45deg, #EDF1F6, #EDF1F6 12px, #E2E8F0 12px, #E2E8F0 24px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #7A828C;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  figcaption {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--cinza);
+    padding-top: 9px;
+  }
+
+  figcaption b { color: var(--texto); }
+
+  /* ================= TEXTO ================= */
+  .article p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 18px;
+  }
+
+  .lead {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #222;
+    font-weight: 500;
+  }
+
+  .article h2 {
+    font-size: 24px;
+    line-height: 1.25;
+    color: var(--azul-escuro);
+    margin: 34px 0 14px;
+    padding-left: 14px;
+    border-left: 5px solid var(--amarelo);
+  }
+
+  .pullquote {
+    margin: 30px 0;
+    padding: 22px 24px;
+    background: var(--fundo);
+    border-left: 6px solid var(--amarelo);
+    border-radius: 0 6px 6px 0;
+    color: var(--azul-escuro);
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+
+  .pullquote cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cinza);
+  }
+
+  /* ================= FICHA ================= */
+  .ficha {
+    margin: 32px 0;
+    padding: 18px 20px;
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--azul);
+    border-radius: 6px;
+  }
+
+  .ficha h3 {
+    margin: 0 0 14px;
+    color: var(--azul);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .ficha dl {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 8px 16px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ficha dt {
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+
+  .ficha dd { margin: 0; color: #333; }
+
+  /* ================= TAGS ================= */
+  .tags {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tags a {
+    background: var(--fundo);
+    color: var(--azul);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .tags a:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+  }
+
+  /* ================= SAIBA MAIS ================= */
+  .saiba-mais {
+    margin-top: 30px;
+    padding: 22px 24px;
+    background: var(--azul-claro);
+    border-radius: 6px;
+    border-left: 6px solid var(--azul);
+  }
+
+  .saiba-mais h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: var(--azul-escuro);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .saiba-mais p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+    color: #333;
+  }
+
+  .saiba-mais a.btn {
+    display: inline-block;
+    background: var(--azul);
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    border-radius: 4px;
+  }
+
+  .saiba-mais a.btn:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+  }
+
+  /* ================= TOUR GASTRONÔMICO + GALERIA ================= */
+  .tour-box {
+    background: var(--fundo);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 22px;
+    border-top: 4px solid var(--amarelo);
+  }
+
+  .tour-box h3 {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--azul);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .tour-stops {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    position: relative;
+  }
+
+  .tour-stops::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: linear-gradient(var(--amarelo), var(--azul));
+    opacity: .45;
+  }
+
+  .tour-stops li {
+    position: relative;
+    padding: 0 0 16px 40px;
+  }
+
+  .tour-stops li:last-child { padding-bottom: 0; }
+
+  .tour-num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--branco);
     display: grid;
     place-items: center;
-    text-align: center;
-    padding: 14px;
-    color: #7A828C;
+    font-size: 12px;
+    font-weight: 900;
+    border: 3px solid var(--fundo);
+    box-shadow: 0 0 0 2px var(--azul);
+  }
+
+  .tour-stops strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.3;
+    margin-bottom: 3px;
+    color: var(--texto);
+  }
+
+  .tour-stops p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--cinza);
+  }
+
+  .tour-photo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .14em;
+    font-weight: 900;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
+    color: var(--azul);
+    text-decoration: none;
+  }
+
+  .tour-photo-link:hover { color: var(--amarelo-escuro); }
+
+  .tour-gallery-btn {
+    display: block;
+    text-align: center;
+    background: var(--azul);
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 14px;
+    border-radius: 4px;
+    transition: .2s;
+  }
+
+  .tour-gallery-btn:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+  }
+
+  /* ================= SIDEBAR ================= */
+  .sidebar { min-width: 0; }
+
+  .side-box {
+    background: var(--fundo);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 22px;
+    border-top: 4px solid var(--amarelo);
+  }
+
+  .side-box h3 {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--azul);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .social-links a {
+    display: inline-block;
+    background: var(--azul);
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 9px 12px;
+    border-radius: 4px;
+  }
+
+  .social-links a:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+  }
+
+  /* ================= RODAPÉ ================= */
+  footer {
+    background: var(--azul);
+    color: var(--branco);
+    padding: 32px 0;
+    margin-top: 10px;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  footer .logo-type strong { color: var(--branco); }
+  footer .logo-type small { color: var(--amarelo); }
+  footer .logo-mark { background: var(--branco); color: var(--azul); }
+
+  .footer-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .footer-links a {
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .footer-links a:hover { color: var(--amarelo); }
+
+  .copyright {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.25);
+    font-size: 12px;
+    color: rgba(255,255,255,.75);
+  }
+
+  /* ================= RESPONSIVO ================= */
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .g1-top { min-height: 64px; }
+    .g1-menu-btn span { display: none; }
+    .g1-logo-mark {
+      width: 44px;
+      height: 44px;
+      font-size: 23px;
+      border-radius: 12px;
+    }
+    .g1-logo-type strong { font-size: 19px; }
+    .g1-search-btn { width: 38px; height: 38px; }
+    h1 { letter-spacing: -0.8px; }
+    .lead { font-size: 18px; }
+    .article p { font-size: 16px; }
+    .ficha dl { grid-template-columns: 1fr; gap: 2px; }
+    .ficha dd { margin-bottom: 10px; }
+    .footer-inner { flex-direction: column; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <a class="voltar" href="index.html">← Voltar para a matéria</a>
+<!-- ================= HEADER ESTILO G1 ================= -->
+<header class="g1-header">
+  <div class="container g1-top">
 
-  <h1>Galeria · Tour Gastronômico</h1>
-  <p class="sub">Turma do 3ºA · Visita técnica a Foz do Iguaçu · 2026</p>
+    <button class="g1-menu-btn" type="button" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <span>Menu</span>
+    </button>
 
-  <section id="parada-1">
-    <h2>Parada 1 — Restaurante Típico Regional</h2>
-    <p>Pratos tradicionais da região e temperos locais.</p>
-    <div class="grid">
-      <div class="foto">Foto 1</div>
-      <div class="foto">Foto 2</div>
-      <div class="foto">Foto 3</div>
+    <!-- LOGO CENTRALIZADA -->
+    <a href="#" class="g1-logo" aria-label="Escola Unidade Polo — página inicial">
+      <span class="g1-logo-mark">P</span>
+      <span class="g1-logo-type">
+        <strong>Unidade Polo</strong>
+        <small>ESCOLA</small>
+      </span>
+    </a>
+
+    <button class="g1-search-btn" type="button" aria-label="Buscar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+    </button>
+
+  </div>
+
+  <nav class="g1-nav" aria-label="Menu principal">
+    <div class="container">
+      <ul>
+        <li><a href="#" class="active">Visita Técnica</a></li>
+        <li><a href="#">3ºA</a></li>
+        <li><a href="#">Inovação</a></li>
+        <li><a href="#">Cultura</a></li>
+        <li><a href="#">Gastronomia</a></li>
+        <li><a href="#">Galeria</a></li>
+      </ul>
     </div>
-  </section>
+  </nav>
+</header>
 
-  <section id="parada-2">
-    <h2>Parada 2 — Churrascaria da Fronteira</h2>
-    <p>Carnes, acompanhamentos e receitas da cultura local.</p>
-    <div class="grid">
-      <div class="foto">Foto 1</div>
-      <div class="foto">Foto 2</div>
-      <div class="foto">Foto 3</div>
+<!-- ================= CONTEÚDO ================= -->
+<main class="container layout">
+
+  <article class="article">
+
+    <div class="breadcrumb">
+      <a href="#">Início</a> › <a href="#">Visita Técnica</a> › 3ºA em Foz do Iguaçu
     </div>
-  </section>
 
-  <section id="parada-3">
-    <h2>Parada 3 — Café e Doces Locais</h2>
-    <p>Sobremesas e sabores que encerraram o dia da turma.</p>
-    <div class="grid">
-      <div class="foto">Foto 1</div>
-      <div class="foto">Foto 2</div>
-      <div class="foto">Foto 3</div>
+    <span class="kicker">Nossa Escola</span>
+
+    <h1>Turma do 3ºA explora inovação, cultura e gastronomia em visita técnica a Foz do Iguaçu</h1>
+
+    <p class="subhead">
+      Os alunos participaram do Festival Iguaçu Inova, visitaram o Templo Budista e encerraram o dia
+      com um tour gastronômico pela cultura local
+    </p>
+
+    <div class="byline">
+      <span>Por <strong>[Seu Nome]</strong></span>
+      <span>Foz do Iguaçu (PR)</span>
+      <span>2026</span>
     </div>
-  </section>
 
-</div>
+    <div class="share">
+      <a href="#" aria-label="Compartilhar no Facebook">f</a>
+      <a href="#" aria-label="Compartilhar no X">X</a>
+      <a href="#" aria-label="Compartilhar no WhatsApp">W</a>
+      <a href="#" aria-label="Compartilhar no LinkedIn">in</a>
+    </div>
+
+    <figure>
+      <div class="photo-placeholder">Substitua por sua foto principal</div>
+      <figcaption>
+        <b>APRENDIZADO NA PRÁTICA —</b> [Descreva aqui a imagem: turma reunida na entrada do
+        Festival Iguaçu Inova, nos stands do evento, no Templo Budista etc.] <i>Foto: [crédito]</i>
+      </figcaption>
+    </figure>
+
+    <p class="lead">
+      Os alunos do 3ºA viveram um dia inesquecível e repleto de aprendizado! A turma realizou uma
+      visita técnica a Foz do Iguaçu para participar do <strong>"Festival Iguaçu Inova"</strong>, um dos
+      maiores eventos de tecnologia, empreendedorismo e inovação da região.
+    </p>
+
+    <h2>Vários mundos, um só festival</h2>
+
+    <p>
+      Com o tema <strong>"Vários mundos, um só festival"</strong>, os estudantes puderam explorar a
+      estrutura do evento, conhecer stands, acompanhar palestras e ver de perto as tendências que
+      estão moldando o futuro do mercado de trabalho. Um verdadeiro mergulho no ecossistema de
+      inovação!
+    </p>
+
+    <p>
+      Durante a visita, os alunos circularam entre os espaços do festival, conversaram com
+      expositores, fizeram perguntas e observaram de perto como ideias se transformam em projetos,
+      produtos e negócios. Para muitos, foi o primeiro contato direto com startups, novas
+      tecnologias e soluções criativas pensadas para problemas reais.
+    </p>
+
+    <figure>
+      <div class="photo-placeholder">Substitua pela foto do festival</div>
+      <figcaption>
+        <b>FESTIVAL IGUAÇU INOVA —</b> [Descreva a imagem: alunos nos stands, palco de palestras,
+        interação com expositores etc.] <i>Foto: [crédito]</i>
+      </figcaption>
+    </figure>
+
+    <div class="pullquote">
+      “Conhecer de perto o Festival Iguaçu Inova mostrou aos nossos alunos que inovação não é
+      assunto distante — ela começa na curiosidade de cada um.”
+      <cite>[Nome do professor/orientador], [função]</cite>
+    </div>
+
+    <h2>Templo Budista: cultura, natureza e integração</h2>
+
+    <p>
+      Para encerrar o dia com chave de ouro, a turma fez uma visita cultural ao
+      <strong>Templo Budista</strong>. Em meio à natureza e à arquitetura impressionante, os alunos
+      conheceram as famosas estátuas de Buda (sentado e deitado), proporcionando um momento de paz,
+      integração e ampliação de repertório cultural.
+    </p>
+
+    <p>
+      Além da contemplação, a visita abriu espaço para conversas sobre diferentes tradições,
+      espiritualidade e respeito à diversidade — aprendizados que vão muito além do conteúdo de
+      sala de aula e fortalecem a formação humana dos estudantes.
+    </p>
+
+    <figure>
+      <div class="photo-placeholder">Substitua pela foto do Templo Budista</div>
+      <figcaption>
+        <b>CULTURA E CONTEMPLAÇÃO —</b> [Descreva a imagem: turma em frente à estátua de Buda,
+        jardins do templo, momento de integração etc.] <i>Foto: [crédito]</i>
+      </figcaption>
+    </figure>
+
+    <h2>Tour gastronômico: comer bem também é aprender</h2>
+
+    <p>
+      E não podia faltar o tour gastronômico! Durante a viagem, os estudantes tiveram a
+      oportunidade de conhecer e saborear pratos típicos da região, explorando sabores, temperos e
+      a cultura local por meio da culinária.
+    </p>
+
+    <p>
+      O momento foi marcado por descontração, boas conversas e muita integração entre a turma —
+      afinal, comer bem também é uma forma de aprender sobre um lugar e sua gente.
+    </p>
+
+    <h2>Uma formação completa</h2>
+
+    <p>
+      Tecnologia, cultura e gastronomia caminhando juntas para a formação completa dos nossos
+      estudantes! A visita técnica do 3ºA mostrou que o aprendizado acontece em todos os espaços:
+      nos stands de um festival, nos jardins de um templo e à mesa, compartilhando uma refeição
+      com os colegas.
+    </p>
+
+    <div class="saiba-mais">
+      <h3>Saiba mais</h3>
+      <p>
+        Quer conhecer os bastidores da visita, ver mais fotos e saber quais foram as impressões dos
+        alunos do 3ºA? Acesse a galeria completa e os relatos da turma.
+      </p>
+      <a class="btn" href="galeria.html">Saiba mais</a>
+    </div>
+
+    <div class="ficha">
+      <h3>Ficha da Visita</h3>
+      <dl>
+        <dt>Data</dt>
+        <dd>[dd/mm/aaaa]</dd>
+
+        <dt>Local</dt>
+        <dd>Foz do Iguaçu (PR) — Festival Iguaçu Inova, Templo Budista e [restaurante/local do tour gastronômico]</dd>
+
+        <dt>Objetivo</dt>
+        <dd>Ampliar repertório cultural e aproximar os alunos das tendências de tecnologia, empreendedorismo e inovação</dd>
+
+        <dt>Participantes</dt>
+        <dd>Alunos do 3ºA, acompanhados por [nomes dos professores]</dd>
+
+        <dt>Instituições</dt>
+        <dd>Escola Unidade Polo · Festival Iguaçu Inova · Templo Budista de Foz do Iguaçu</dd>
+
+        <dt>Duração</dt>
+        <dd>[X] dia, com [X] horas de atividades e [X] horas de deslocamento</dd>
+      </dl>
+    </div>
+
+    <div class="tags">
+      <a href="#">#UnidadePolo</a>
+      <a href="#">#3ºA</a>
+      <a href="#">#IguaçuInova</a>
+      <a href="#">#FozDoIguaçu</a>
+      <a href="#">#VisitaTécnica</a>
+      <a href="#">#Cultura</a>
+      <a href="#">#Gastronomia</a>
+    </div>
+
+  </article>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+
+    <!-- TOUR GASTRONÔMICO + GALERIA -->
+    <div class="tour-box">
+      <h3>Tour Gastronômico · Paradas</h3>
+
+      <ul class="tour-stops">
+        <li>
+          <span class="tour-num">1</span>
+          <strong>Restaurante Típico Regional</strong>
+          <p>Pratos tradicionais da região e temperos locais.</p>
+          <a class="tour-photo-link" href="galeria.html#parada-1">Ver fotos →</a>
+        </li>
+
+        <li>
+          <span class="tour-num">2</span>
+          <strong>Churrascaria da Fronteira</strong>
+          <p>Carnes, acompanhamentos e receitas da cultura local.</p>
+          <a class="tour-photo-link" href="galeria.html#parada-2">Ver fotos →</a>
+        </li>
+
+        <li>
+          <span class="tour-num">3</span>
+          <strong>Café e Doces Locais</strong>
+          <p>Sobremesas e sabores que encerraram o dia da turma.</p>
+          <a class="tour-photo-link" href="galeria.html#parada-3">Ver fotos →</a>
+        </li>
+      </ul>
+
+      <a class="tour-gallery-btn" href="galeria.html">Ver galeria completa</a>
+    </div>
+
+    <div class="side-box">
+      <h3>Acompanhe a Escola</h3>
+      <div class="social-links">
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+
+  </aside>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#" class="logo" aria-label="Escola Unidade Polo — página inicial">
+        <span class="logo-mark"><span>P</span></span>
+        <span class="logo-type">
+          <strong>Unidade Polo</strong>
+          <small>ESCOLA</small>
+        </span>
+      </a>
+
+      <div class="footer-links">
+        <a href="#">Sobre</a>
+        <a href="#">Contato</a>
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Expediente</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 Escola Unidade Polo · Todos os direitos reservados · Conteúdo produzido para fins educacionais.
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
