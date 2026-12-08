@@ -35,60 +35,6 @@
     padding: 0 20px;
   }
 
-  /* ================= LOGO (usada no rodapé) ================= */
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    line-height: 1;
-  }
-
-  .logo-mark {
-    width: 48px;
-    height: 48px;
-    background: var(--azul);
-    border-radius: 12px;
-    position: relative;
-    display: grid;
-    place-items: center;
-    color: var(--branco);
-    font-size: 27px;
-    font-weight: 900;
-    overflow: hidden;
-    box-shadow: inset 0 -7px 0 var(--amarelo);
-  }
-
-  .logo-mark::after {
-    content: "";
-    position: absolute;
-    right: -12px;
-    bottom: -12px;
-    width: 30px;
-    height: 30px;
-    background: var(--amarelo);
-    transform: rotate(45deg);
-  }
-
-  .logo-mark span { position: relative; z-index: 1; }
-
-  .logo-type strong {
-    display: block;
-    color: var(--azul);
-    font-size: 21px;
-    font-weight: 900;
-    letter-spacing: -0.7px;
-  }
-
-  .logo-type small {
-    display: block;
-    margin-top: 3px;
-    color: var(--amarelo-escuro);
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 0.28em;
-  }
-
   /* ================= HEADER ESTILO G1 ================= */
   .g1-header {
     background: var(--branco);
@@ -100,7 +46,7 @@
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 12px;
-    min-height: 76px;
+    min-height: 86px; /* Aumentado levemente para acomodar a logo */
   }
 
   .g1-menu-btn,
@@ -134,44 +80,19 @@
   .g1-menu-btn svg,
   .g1-search-btn svg { width: 22px; height: 22px; }
 
-  /* LOGO CENTRALIZADA */
+  /* LOGO CENTRALIZADA NO HEADER */
   .g1-logo {
     justify-self: center;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
     text-decoration: none;
-    line-height: 1;
   }
 
-  .g1-logo-mark {
-    width: 52px;
+  .g1-logo img {
     height: 52px;
-    border-radius: 14px;
-    background: var(--azul);
-    color: var(--branco);
-    display: grid;
-    place-items: center;
-    font-size: 28px;
-    font-weight: 900;
-    box-shadow: inset 0 -8px 0 var(--amarelo);
-  }
-
-  .g1-logo-type strong {
-    display: block;
-    color: var(--azul);
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: -0.8px;
-  }
-
-  .g1-logo-type small {
-    display: block;
-    margin-top: 3px;
-    color: var(--amarelo-escuro);
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 0.28em;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
   }
 
   /* MENU ABAIXO, ESTILO G1 */
@@ -639,14 +560,24 @@
   .footer-inner {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center; /* Alinha a logo e os links ao centro */
     gap: 24px;
     flex-wrap: wrap;
   }
 
-  footer .logo-type strong { color: var(--branco); }
-  footer .logo-type small { color: var(--amarelo); }
-  footer .logo-mark { background: var(--branco); color: var(--azul); }
+  /* LOGO NO RODAPÉ */
+  .footer-logo {
+    display: inline-block;
+    text-decoration: none;
+  }
+  
+  .footer-logo img {
+    height: 60px; /* Um pouco maior no rodapé */
+    width: auto;
+    background: #fff; /* Fundo branco para destacar a logo no fundo azul */
+    padding: 8px 16px;
+    border-radius: 8px;
+  }
 
   .footer-links {
     display: flex;
@@ -682,20 +613,16 @@
   @media (max-width: 640px) {
     .g1-top { min-height: 64px; }
     .g1-menu-btn span { display: none; }
-    .g1-logo-mark {
-      width: 44px;
-      height: 44px;
-      font-size: 23px;
-      border-radius: 12px;
-    }
-    .g1-logo-type strong { font-size: 19px; }
+    .g1-logo img { height: 36px; }
     .g1-search-btn { width: 38px; height: 38px; }
     h1 { letter-spacing: -0.8px; }
     .lead { font-size: 18px; }
     .article p { font-size: 16px; }
     .ficha dl { grid-template-columns: 1fr; gap: 2px; }
     .ficha dd { margin-bottom: 10px; }
-    .footer-inner { flex-direction: column; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+    .footer-logo img { height: 48px; margin-bottom: 12px; }
   }
 </style>
 </head>
@@ -712,13 +639,9 @@
       <span>Menu</span>
     </button>
 
-    <!-- LOGO CENTRALIZADA -->
+    <!-- SUA NOVA LOGO AQUI (CENTRALIZADA) -->
     <a href="#" class="g1-logo" aria-label="Escola Unidade Polo — página inicial">
-      <span class="g1-logo-mark">P</span>
-      <span class="g1-logo-type">
-        <strong>Unidade Polo</strong>
-        <small>ESCOLA</small>
-      </span>
+      <img src="logo.png" alt="Logo Unioeste - Escola Unidade Polo">
     </a>
 
     <button class="g1-search-btn" type="button" aria-label="Buscar">
@@ -958,12 +881,10 @@
 <footer>
   <div class="container">
     <div class="footer-inner">
-      <a href="#" class="logo" aria-label="Escola Unidade Polo — página inicial">
-        <span class="logo-mark"><span>P</span></span>
-        <span class="logo-type">
-          <strong>Unidade Polo</strong>
-          <small>ESCOLA</small>
-        </span>
+      
+      <!-- SUA NOVA LOGO AQUI (RODAPÉ) -->
+      <a href="#" class="footer-logo" aria-label="Escola Unidade Polo — página inicial">
+        <img src="logo.png" alt="Logo Unioeste - Escola Unidade Polo">
       </a>
 
       <div class="footer-links">
