@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário de Bordo — Visita Técnica a Foz do Iguaçu</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #e3ddd0;
+    color: #1b1b1b;
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .paper {
+    max-width: 1000px;
+    margin: 36px auto;
+    background: #fdfbf5;
+    padding: 44px 60px 60px;
+    border: 1px solid #d6cebd;
+    box-shadow: 0 12px 44px rgba(0,0,0,.16);
+  }
+
+  /* ---------- CABEÇALHO ---------- */
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #6b6455;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #cfc6b3;
+  }
+
+  .masthead {
+    text-align: center;
+    padding: 22px 0 16px;
+  }
+
+  .masthead h1 {
+    margin: 0;
+    font-size: clamp(38px, 8vw, 76px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: .95;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .masthead .tagline {
+    margin-top: 10px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: #7a1f1f;
+  }
+
+  .rule-double {
+    border-top: 3px solid #1b1b1b;
+    border-bottom: 1px solid #1b1b1b;
+    height: 5px;
+    margin: 6px 0 34px;
+  }
+
+  /* ---------- MANCHETE ---------- */
+  .kicker {
+    text-align: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: #7a1f1f;
+    font-weight: 700;
+  }
+
+  .kicker span { color: #b9b09c; padding: 0 8px; }
+
+  h2.headline {
+    text-align: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(30px, 5.4vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -0.8px;
+    margin: 14px auto 16px;
+    max-width: 880px;
+  }
+
+  .subhead {
+    text-align: center;
+    font-size: clamp(15px, 2vw, 19px);
+    line-height: 1.5;
+    color: #4a453b;
+    font-style: italic;
+    max-width: 720px;
+    margin: 0 auto 26px;
+  }
+
+  .byline {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #55503f;
+    padding: 10px 0;
+    border-top: 1px solid #cfc6b3;
+    border-bottom: 1px solid #cfc6b3;
+    margin-bottom: 32px;
+  }
+
+  /* ---------- FOTO ---------- */
+  figure { margin: 0 0 30px; }
+
+  .ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    background: repeating-linear-gradient(45deg, #eae4d7, #eae4d7 12px, #ded6c5 12px, #ded6c5 24px);
+    border: 1px solid #d2c9b6;
+    color: #8a8172;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 12px;
+  }
+
+  figcaption {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #5f594b;
+    padding-top: 9px;
+    border-top: 1px solid #ddd5c4;
+    margin-top: 9px;
+  }
+
+  figcaption b { color: #1b1b1b; letter-spacing: .05em; }
+
+  /* ---------- TEXTO ---------- */
+  p {
+    font-size: 17px;
+    line-height: 1.72;
+    margin: 0 0 1.05em;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .lead {
+    font-size: 19px;
+    line-height: 1.68;
+    color: #2a2a2a;
+  }
+
+  .lead::first-letter {
+    float: left;
+    font-size: 4.1em;
+    line-height: .82;
+    padding: 6px 10px 0 0;
+    font-weight: 700;
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #7a1f1f;
+  }
+
+  .columns {
+    column-count: 2;
+    column-gap: 38px;
+    column-rule: 1px solid #ded6c5;
+    margin-top: 26px;
+  }
+
+  h3 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #7a1f1f;
+    margin: 1.9em 0 .8em;
+    padding-top: 12px;
+    border-top: 2px solid #1b1b1b;
+    break-after: avoid;
+  }
+
+  .columns h3:first-child { margin-top: 0; }
+
+  /* ---------- CITAÇÃO ---------- */
+  .pullquote {
+    margin: 40px 0;
+    padding: 26px 20px;
+    border-top: 3px solid #1b1b1b;
+    border-bottom: 1px solid #1b1b1b;
+    text-align: center;
+  }
+
+  .pullquote p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(21px, 3.2vw, 29px);
+    line-height: 1.32;
+    font-style: italic;
+    text-align: center;
+    margin: 0 0 14px;
+    color: #1b1b1b;
+  }
+
+  .pullquote cite {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-style: normal;
+    color: #7a1f1f;
+  }
+
+  /* ---------- FICHA TÉCNICA ---------- */
+  .ficha {
+    margin-top: 44px;
+    border: 1px solid #1b1b1b;
+    padding: 22px 26px;
+    background: #f6f2e8;
+  }
+
+  .ficha h4 {
+    margin: 0 0 16px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #1b1b1b;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #c9c0ad;
+  }
+
+  .ficha dl {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 9px 18px;
+    margin: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .ficha dt {
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: 10.5px;
+    color: #7a1f1f;
+    padding-top: 2px;
+  }
+
+  .ficha dd { margin: 0; color: #33302a; }
+
+  /* ---------- RODAPÉ ---------- */
+  .closing {
+    margin-top: 46px;
+    padding-top: 18px;
+    border-top: 3px solid #1b1b1b;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #6b6455;
+  }
+
+  /* ---------- RESPONSIVO ---------- */
+  @media (max-width: 780px) {
+    .paper { margin: 0; padding: 24px 20px 36px; border: none; }
+    .columns { column-count: 1; column-rule: none; }
+    p { font-size: 16px; }
+    .lead { font-size: 17.5px; }
+    .lead::first-letter { font-size: 3.4em; }
+    .ficha dl { grid-template-columns: 1fr; gap: 2px; }
+    .ficha dd { margin-bottom: 10px; }
+    .ph { aspect-ratio: 4 / 3; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .paper { box-shadow: none; border: none; margin: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="paper">
+
+  <!-- ================= CABEÇALHO ================= -->
+  <div class="topline">
+    <span>Edição Especial nº 01 · Ano I</span>
+    <span>Foz do Iguaçu · Paraná · Brasil</span>
+    <span>[Data da publicação]</span>
+  </div>
+
+  <div class="masthead">
+    <h1>Diário de Bordo</h1>
+    <div class="tagline">Jornalismo de campo · Educação &amp; Tecnologia</div>
+  </div>
+
+  <div class="rule-double"></div>
+
+  <!-- ================= MANCHETE ================= -->
+  <div class="kicker">Reportagem Especial <span>|</span> Visita Técnica</div>
+
+  <h2 class="headline">Onde a engenharia aprende a conversar com a natureza</h2>
+
+  <p class="subhead">
+    Em três dias de visita técnica a Foz do Iguaçu, estudantes trocaram a teoria das salas de aula
+    pelo rugido das Cataratas e pela escala monumental da usina de Itaipu
+  </p>
+
+  <div class="byline">
+    <span>Por [Seu Nome]</span>
+    <span>Foz do Iguaçu (PR)</span>
+    <span>[Data]</span>
+  </div>
+
+  <!-- ================= FOTO PRINCIPAL ================= -->
+  <figure>
+    <div class="ph">Substitua por sua foto principal</div>
+    <figcaption>
+      <b>VISTA ESTRATÉGICA —</b> [Descreva aqui a imagem: vista da barragem de Itaipu,
+      das passarelas das Cataratas, do grupo de alunos etc.] <i>Foto: [crédito da foto]</i>
+    </figcaption>
+  </figure>
+
+  <!-- ================= LEAD ================= -->
+  <p class="lead">
+    Foz do Iguaçu (PR) — O dia começa cedo no extremo oeste do Paraná. Antes das 7h, o cheiro de
+    terra molhada se mistura ao barulho dos ônibus que despejam turistas e estudantes na entrada
+    do Parque Nacional. É por ali que começa uma aula que nenhum slide seria capaz de reproduzir:
+    a visita técnica que levou [número] estudantes de [curso/instituição] a conhecer, de perto,
+    dois dos maiores símbolos da engenharia e da força da natureza no país — as Cataratas do
+    Iguaçu e a usina hidrelétrica de Itaipu.
+  </p>
+
+  <!-- ================= SEÇÃO 1 ================= -->
+  <div class="columns">
+
+    <h3>Itaipu: a escala que os números não explicam</h3>
+
+    <p>
+      O primeiro impacto não vem do som, mas do tamanho. Do mirante, o rio Paraná — que metros
+      antes corria largo e manso — desaparece dentro de uma parede de concreto de 196 metros de
+      altura e quase 8 quilômetros de extensão. Ali dentro funcionam 20 unidades geradoras que
+      somam 14 mil megawatts de potência instalada, número que faz de Itaipu a maior usina
+      hidrelétrica das Américas e uma das maiores do mundo.
+    </p>
+
+    <p>
+      Construída entre 1975 e 1984, com as últimas unidades entrando em operação apenas em 2007,
+      a usina é binacional: metade pertence ao Brasil, metade ao Paraguai. Responde por cerca de
+      10% da energia consumida no Brasil e por mais de 80% da eletricidade do Paraguai. Durante a
+      visita guiada, o grupo percorreu o interior da barragem, a casa de força e o vertedouro —
+      a estrutura capaz de escoar um volume de água equivalente a dezenas de Cataratas ao mesmo
+      tempo.
+    </p>
+
+    <p>
+      O roteiro também passou pelo Ecomuseu e pelo Refúgio Biológico Bela Vista, onde a usina
+      mantém programas de recuperação de fauna e de proteção de bacias hidrográficas, como o
+      Cultivando Água Boa. Para os estudantes, a surpresa foi descobrir que a obra gigantesca
+      carrega também uma história incômoda: a formação do reservatório de 1.350 km² submergiu as
+      Sete Quedas, um conjunto de cachoeiras que era considerado um dos maiores do planeta.
+    </p>
+
+  </div>
+
+  <!-- ================= CITAÇÃO ================= -->
+  <div class="pullquote">
+    <p>“A gente lê que Itaipu produz 14 mil megawatts. Só entende o que isso significa quando sente o chão vibrar.”</p>
+    <cite>[Nome do aluno ou do guia], [função/curso]</cite>
+  </div>
+
+  <!-- ================= SEÇÃO 2 ================= -->
+  <div class="columns">
+
+    <h3>Cataratas: 275 quedas e uma lição de humildade</h3>
+
+    <p>
+      Se Itaipu representa a natureza domesticada, o Parque Nacional do Iguaçu é o oposto. Com
+      cerca de 185 mil hectares de Mata Atlântica preservada, a unidade de conservação é
+      Patrimônio Mundial da UNESCO desde 1986 e abriga uma das maiores quedas d'água do mundo:
+      são 275 saltos ao longo de quase 3 quilômetros de extensão, com alturas que chegam a 80
+      metros na Garganta do Diabo.
+    </p>
+
+    <p>
+      A trilha das passarelas, percorrida sob uma garoa permanente, virou sala de aula a céu
+      aberto. Os monitores explicaram como a falha geológica no leito do rio Iguaçu deu origem ao
+      desnível e como o spray das quedas mantém microclimas que sustentam espécies raras. Os
+      quatis, sempre atentos às mochilas, e os macacos-prego completaram o cenário — e exigiram
+      paciência do grupo.
+    </p>
+
+    <p>
+      O contraste com a usina é inevitável: uma obra humana que move um país e um fenômeno
+      natural que nenhuma obra conseguiria reproduzir. Segundo os professores que acompanharam a
+      turma, é justamente essa comparação que transforma a visita em conteúdo.
+    </p>
+
+  </div>
+
+  <!-- ================= FOTO SECUNDÁRIA ================= -->
+  <figure>
+    <div class="ph">Substitua por sua segunda foto</div>
+    <figcaption>
+      <b>REGISTRO —</b> [Descreva a imagem: grupo nas passarelas, vista da Garganta do Diabo,
+      placa de identificação da usina etc.] <i>Foto: [crédito da foto]</i>
+    </figcaption>
+  </figure>
+
+  <!-- ================= SEÇÃO 3 ================= -->
+  <div class="columns">
+
+    <h3>Três fronteiras, uma cidade que vive do turismo</h3>
+
+    <p>
+      Foz do Iguaçu tem cerca de 260 mil habitantes e recebe mais de 1,5 milhão de visitantes por
+      ano. No Marco das Três Fronteiras, onde Brasil, Argentina e Paraguai se encontram, o grupo
+      pôde observar como o turismo sustenta uma cadeia econômica inteira — hotéis, transporte,
+      guias, restaurantes e comércio.
+    </p>
+
+    <p>
+      A visita também mostrou o outro lado: bairros distantes dos grandes hotéis, transporte
+      público sobrecarregado e a dependência de uma atividade sazonal. “É um município que
+      funciona como laboratório de logística, de gestão ambiental e de planejamento urbano”,
+      resumiu [nome do professor/orientador] durante a conversa com a turma.
+    </p>
+
+    <h3>O que fica depois da viagem</h3>
+
+    <p>
+      Na volta, o caderno cheio de anotações dividia espaço com as fotos. Mas o saldo da visita
+      técnica foi além do registro: ficou a percepção de que energia, meio ambiente e economia
+      não são assuntos separados. São o mesmo rio.
+    </p>
+
+    <p>
+      Se a engenharia de Itaipu ensinou sobre escala e planejamento, as Cataratas lembraram que
+      toda obra depende de um equilíbrio que já existia antes dela. Para os estudantes, a lição
+      mais valiosa talvez tenha sido a mais simples: aprender olhando para fora da janela — e
+      voltar com mais perguntas do que respostas.
+    </p>
+
+  </div>
+
+  <!-- ================= FICHA TÉCNICA ================= -->
+  <div class="ficha">
+    <h4>Ficha da Visita</h4>
+    <dl>
+      <dt>Data</dt>
+      <dd>[dd/mm/aaaa a dd/mm/aaaa]</dd>
+
+      <dt>Local</dt>
+      <dd>Foz do Iguaçu (PR) — Usina Hidrelétrica de Itaipu, Parque Nacional do Iguaçu e Marco das Três Fronteiras</dd>
+
+      <dt>Objetivo</dt>
+      <dd>[Ex.: observar na prática os conteúdos de geração de energia, gestão ambiental e infraestrutura]</dd>
+
+      <dt>Participantes</dt>
+      <dd>[Número] alunos do curso de [curso], acompanhados por [nomes dos professores]</dd>
+
+      <dt>Instituições visitadas</dt>
+      <dd>Itaipu Binacional · ICMBio / Parque Nacional do Iguaçu · [outras]</dd>
+
+      <dt>Duração</dt>
+      <dd>[X] dias, com [X] horas de atividades técnicas e [X] horas de deslocamento</dd>
+    </dl>
+  </div>
+
+  <!-- ================= RODAPÉ ================= -->
+  <div class="closing">
+    <span>Diário de Bordo · Edição Especial</span>
+    <span>Reportagem: [Seu Nome]</span>
+    <span>Foz do Iguaçu, [mês de ano]</span>
+  </div>
+
+</div>
+
+</body>
+</html>
