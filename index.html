@@ -3,364 +3,674 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diário de Bordo — Visita Técnica a Foz do Iguaçu</title>
+<title>Visita técnica a Foz do Iguaçu | Portal Foz</title>
 <style>
+  :root {
+    --azul: #0B4F9C;
+    --azul-escuro: #083A73;
+    --azul-claro: #E8F1FB;
+    --amarelo: #FFD400;
+    --amarelo-escuro: #F2B705;
+    --branco: #FFFFFF;
+    --texto: #1A1A1A;
+    --cinza: #5F6368;
+    --borda: #E6E6E6;
+    --fundo: #F5F7FA;
+  }
+
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
-    background: #e3ddd0;
-    color: #1b1b1b;
-    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--branco);
+    color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
-  .paper {
-    max-width: 1000px;
-    margin: 36px auto;
-    background: #fdfbf5;
-    padding: 44px 60px 60px;
-    border: 1px solid #d6cebd;
-    box-shadow: 0 12px 44px rgba(0,0,0,.16);
+  .container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 20px;
   }
 
-  /* ---------- CABEÇALHO ---------- */
-  .topline {
+  /* ================= TOPBAR ================= */
+  .topbar {
+    background: var(--azul);
+    color: var(--branco);
+    font-size: 12px;
+  }
+
+  .topbar-inner {
+    min-height: 36px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    gap: 16px;
     flex-wrap: wrap;
-    gap: 8px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 10.5px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: #6b6455;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #cfc6b3;
   }
 
-  .masthead {
-    text-align: center;
-    padding: 22px 0 16px;
+  .topbar a {
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 600;
   }
 
-  .masthead h1 {
+  .topbar nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .topbar nav a:hover { color: var(--amarelo); }
+
+  /* ================= CABEÇALHO ================= */
+  .header-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px 0;
+    flex-wrap: wrap;
+  }
+
+  /* LOGO — substitua por <img src="sua-logo.png"> se preferir */
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .logo-mark {
+    width: 48px;
+    height: 48px;
+    background: var(--azul);
+    border-radius: 12px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: var(--branco);
+    font-size: 27px;
+    font-weight: 900;
+    overflow: hidden;
+    box-shadow: inset 0 -7px 0 var(--amarelo);
+  }
+
+  .logo-mark::after {
+    content: "";
+    position: absolute;
+    right: -12px;
+    bottom: -12px;
+    width: 30px;
+    height: 30px;
+    background: var(--amarelo);
+    transform: rotate(45deg);
+  }
+
+  .logo-mark span { position: relative; z-index: 1; }
+
+  .logo-type strong {
+    display: block;
+    color: var(--azul);
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -0.7px;
+  }
+
+  .logo-type small {
+    display: block;
+    margin-top: 3px;
+    color: var(--amarelo-escuro);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.28em;
+  }
+
+  .search {
+    display: flex;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 260px;
+  }
+
+  .search input {
+    flex: 1;
+    border: none;
+    padding: 11px 14px;
+    font-size: 13px;
+    outline: none;
+    min-width: 0;
+  }
+
+  .search button {
+    border: none;
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+    padding: 0 18px;
+    font-weight: 900;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  .search button:hover { background: var(--amarelo-escuro); }
+
+  /* ================= MENU ================= */
+  .main-nav {
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+    background: var(--branco);
+  }
+
+  .main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 26px;
     margin: 0;
-    font-size: clamp(38px, 8vw, 76px);
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .main-nav ul::-webkit-scrollbar { display: none; }
+
+  .main-nav a {
+    display: block;
+    padding: 13px 0;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: -0.5px;
-    line-height: .95;
-    font-family: 'Playfair Display', Georgia, serif;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
   }
 
-  .masthead .tagline {
-    margin-top: 10px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 10.5px;
-    letter-spacing: .32em;
-    text-transform: uppercase;
-    color: #7a1f1f;
+  .main-nav a:hover,
+  .main-nav a.active {
+    color: var(--azul);
+    border-bottom-color: var(--amarelo);
   }
 
-  .rule-double {
-    border-top: 3px solid #1b1b1b;
-    border-bottom: 1px solid #1b1b1b;
-    height: 5px;
-    margin: 6px 0 34px;
+  /* ================= LAYOUT ================= */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 44px;
+    padding-top: 30px;
+    padding-bottom: 50px;
   }
 
-  /* ---------- MANCHETE ---------- */
+  /* ================= ARTIGO ================= */
+  .breadcrumb {
+    font-size: 12px;
+    color: var(--cinza);
+    margin-bottom: 16px;
+  }
+
+  .breadcrumb a {
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
   .kicker {
-    text-align: center;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    display: inline-block;
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+    padding: 6px 10px;
+    border-radius: 3px;
     font-size: 11px;
-    letter-spacing: .3em;
+    font-weight: 900;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #7a1f1f;
-    font-weight: 700;
   }
 
-  .kicker span { color: #b9b09c; padding: 0 8px; }
-
-  h2.headline {
-    text-align: center;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(30px, 5.4vw, 56px);
-    line-height: 1.04;
-    letter-spacing: -0.8px;
-    margin: 14px auto 16px;
-    max-width: 880px;
+  h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -1.2px;
+    margin: 14px 0 16px;
+    color: var(--texto);
   }
 
   .subhead {
-    text-align: center;
-    font-size: clamp(15px, 2vw, 19px);
-    line-height: 1.5;
-    color: #4a453b;
-    font-style: italic;
-    max-width: 720px;
-    margin: 0 auto 26px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: #444;
+    margin: 0 0 20px;
   }
 
   .byline {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 6px 22px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 10.5px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: #55503f;
-    padding: 10px 0;
-    border-top: 1px solid #cfc6b3;
-    border-bottom: 1px solid #cfc6b3;
-    margin-bottom: 32px;
+    align-items: center;
+    gap: 8px 18px;
+    padding: 12px 0;
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+    font-size: 13px;
+    color: var(--cinza);
+    margin-bottom: 18px;
   }
 
-  /* ---------- FOTO ---------- */
-  figure { margin: 0 0 30px; }
+  .byline strong { color: var(--texto); }
 
-  .ph {
+  .share {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .share a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--fundo);
+    color: var(--azul);
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 12px;
+    transition: 0.2s;
+  }
+
+  .share a:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+  }
+
+  /* ================= FOTOS ================= */
+  figure { margin: 0 0 26px; }
+
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    border: 1px solid #D8DEE6;
+    background:
+      repeating-linear-gradient(45deg, #EDF1F6, #EDF1F6 12px, #E2E8F0 12px, #E2E8F0 24px);
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    aspect-ratio: 16 / 8;
-    background: repeating-linear-gradient(45deg, #eae4d7, #eae4d7 12px, #ded6c5 12px, #ded6c5 24px);
-    border: 1px solid #d2c9b6;
-    color: #8a8172;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
     text-align: center;
-    padding: 12px;
+    padding: 20px;
+    color: #7A828C;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 
   figcaption {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 12px;
     line-height: 1.5;
-    color: #5f594b;
+    color: var(--cinza);
     padding-top: 9px;
-    border-top: 1px solid #ddd5c4;
-    margin-top: 9px;
   }
 
-  figcaption b { color: #1b1b1b; letter-spacing: .05em; }
+  figcaption b { color: var(--texto); }
 
-  /* ---------- TEXTO ---------- */
-  p {
+  /* ================= TEXTO ================= */
+  .article p {
     font-size: 17px;
-    line-height: 1.72;
-    margin: 0 0 1.05em;
-    text-align: justify;
-    hyphens: auto;
+    line-height: 1.7;
+    margin: 0 0 18px;
   }
 
   .lead {
-    font-size: 19px;
-    line-height: 1.68;
-    color: #2a2a2a;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #222;
+    font-weight: 500;
   }
 
-  .lead::first-letter {
-    float: left;
-    font-size: 4.1em;
-    line-height: .82;
-    padding: 6px 10px 0 0;
-    font-weight: 700;
-    font-family: 'Playfair Display', Georgia, serif;
-    color: #7a1f1f;
+  .article h2 {
+    font-size: 24px;
+    line-height: 1.25;
+    color: var(--azul-escuro);
+    margin: 34px 0 14px;
+    padding-left: 14px;
+    border-left: 5px solid var(--amarelo);
   }
 
-  .columns {
-    column-count: 2;
-    column-gap: 38px;
-    column-rule: 1px solid #ded6c5;
-    margin-top: 26px;
-  }
-
-  h3 {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: #7a1f1f;
-    margin: 1.9em 0 .8em;
-    padding-top: 12px;
-    border-top: 2px solid #1b1b1b;
-    break-after: avoid;
-  }
-
-  .columns h3:first-child { margin-top: 0; }
-
-  /* ---------- CITAÇÃO ---------- */
   .pullquote {
-    margin: 40px 0;
-    padding: 26px 20px;
-    border-top: 3px solid #1b1b1b;
-    border-bottom: 1px solid #1b1b1b;
-    text-align: center;
-  }
-
-  .pullquote p {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(21px, 3.2vw, 29px);
-    line-height: 1.32;
-    font-style: italic;
-    text-align: center;
-    margin: 0 0 14px;
-    color: #1b1b1b;
+    margin: 30px 0;
+    padding: 22px 24px;
+    background: var(--fundo);
+    border-left: 6px solid var(--amarelo);
+    border-radius: 0 6px 6px 0;
+    color: var(--azul-escuro);
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 700;
   }
 
   .pullquote cite {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 10.5px;
-    letter-spacing: .2em;
-    text-transform: uppercase;
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
     font-style: normal;
-    color: #7a1f1f;
-  }
-
-  /* ---------- FICHA TÉCNICA ---------- */
-  .ficha {
-    margin-top: 44px;
-    border: 1px solid #1b1b1b;
-    padding: 22px 26px;
-    background: #f6f2e8;
-  }
-
-  .ficha h4 {
-    margin: 0 0 16px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: .28em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #1b1b1b;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #c9c0ad;
+    color: var(--cinza);
+  }
+
+  /* ================= FICHA ================= */
+  .ficha {
+    margin: 32px 0;
+    padding: 18px 20px;
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--azul);
+    border-radius: 6px;
+  }
+
+  .ficha h3 {
+    margin: 0 0 14px;
+    color: var(--azul);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
   .ficha dl {
     display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 9px 18px;
+    grid-template-columns: 140px 1fr;
+    gap: 8px 16px;
     margin: 0;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .ficha dt {
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: .1em;
-    font-size: 10.5px;
-    color: #7a1f1f;
     padding-top: 2px;
   }
 
-  .ficha dd { margin: 0; color: #33302a; }
+  .ficha dd { margin: 0; color: #333; }
 
-  /* ---------- RODAPÉ ---------- */
-  .closing {
-    margin-top: 46px;
-    padding-top: 18px;
-    border-top: 3px solid #1b1b1b;
+  /* ================= TAGS ================= */
+  .tags {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tags a {
+    background: var(--fundo);
+    color: var(--azul);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .tags a:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+  }
+
+  /* ================= SIDEBAR ================= */
+  .sidebar { min-width: 0; }
+
+  .side-box {
+    background: var(--fundo);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 22px;
+    border-top: 4px solid var(--amarelo);
+  }
+
+  .side-box h3 {
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--azul);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .side-card {
+    display: flex;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--texto);
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .side-card:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .side-thumb {
+    width: 86px;
+    height: 58px;
+    flex: none;
+    border-radius: 4px;
+    background: repeating-linear-gradient(45deg, #DDE5EE, #DDE5EE 8px, #CDD8E4 8px, #CDD8E4 16px);
+  }
+
+  .side-card strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.35;
+    margin-bottom: 5px;
+  }
+
+  .side-card span {
+    font-size: 11px;
+    color: var(--cinza);
+  }
+
+  .side-card:hover strong { color: var(--azul); }
+
+  .social-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .social-links a {
+    display: inline-block;
+    background: var(--azul);
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 9px 12px;
+    border-radius: 4px;
+  }
+
+  .social-links a:hover {
+    background: var(--amarelo);
+    color: var(--azul-escuro);
+  }
+
+  /* ================= RODAPÉ ================= */
+  footer {
+    background: var(--azul);
+    color: var(--branco);
+    padding: 32px 0;
+    margin-top: 10px;
+  }
+
+  .footer-inner {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
     flex-wrap: wrap;
-    gap: 10px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 10.5px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: #6b6455;
   }
 
-  /* ---------- RESPONSIVO ---------- */
-  @media (max-width: 780px) {
-    .paper { margin: 0; padding: 24px 20px 36px; border: none; }
-    .columns { column-count: 1; column-rule: none; }
-    p { font-size: 16px; }
-    .lead { font-size: 17.5px; }
-    .lead::first-letter { font-size: 3.4em; }
+  footer .logo-type strong { color: var(--branco); }
+  footer .logo-type small { color: var(--amarelo); }
+  footer .logo-mark { background: var(--branco); color: var(--azul); }
+
+  .footer-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .footer-links a {
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .footer-links a:hover { color: var(--amarelo); }
+
+  .copyright {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.25);
+    font-size: 12px;
+    color: rgba(255,255,255,.75);
+  }
+
+  /* ================= RESPONSIVO ================= */
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .header-main { justify-content: center; }
+    .search { width: 100%; min-width: 0; }
+    .topbar-inner { justify-content: center; text-align: center; }
+    .topbar nav { justify-content: center; }
+    h1 { letter-spacing: -0.8px; }
+    .lead { font-size: 18px; }
+    .article p { font-size: 16px; }
     .ficha dl { grid-template-columns: 1fr; gap: 2px; }
     .ficha dd { margin-bottom: 10px; }
-    .ph { aspect-ratio: 4 / 3; }
-  }
-
-  @media print {
-    body { background: #fff; }
-    .paper { box-shadow: none; border: none; margin: 0; max-width: none; }
+    .footer-inner { flex-direction: column; }
   }
 </style>
 </head>
 <body>
 
-<div class="paper">
+<!-- ================= TOPBAR ================= -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>Foz do Iguaçu, PR · 8 de dezembro de 2026</span>
+    <nav>
+      <a href="#">Início</a>
+      <a href="#">Educação</a>
+      <a href="#">Turismo</a>
+      <a href="#">Tecnologia</a>
+      <a href="#">Vídeos</a>
+    </nav>
+  </div>
+</div>
 
-  <!-- ================= CABEÇALHO ================= -->
-  <div class="topline">
-    <span>Edição Especial nº 01 · Ano I</span>
-    <span>Foz do Iguaçu · Paraná · Brasil</span>
-    <span>[Data da publicação]</span>
+<!-- ================= CABEÇALHO ================= -->
+<header>
+  <div class="container header-main">
+    <!-- LOGO: substitua este bloco pela sua imagem se quiser -->
+    <a href="#" class="logo" aria-label="Portal Foz — página inicial">
+      <span class="logo-mark"><span>F</span></span>
+      <span class="logo-type">
+        <strong>Portal</strong>
+        <small>FOZ</small>
+      </span>
+    </a>
+
+    <form class="search" role="search" onsubmit="return false;">
+      <input type="search" placeholder="Buscar no Portal Foz" aria-label="Buscar">
+      <button type="submit">Buscar</button>
+    </form>
   </div>
 
-  <div class="masthead">
-    <h1>Diário de Bordo</h1>
-    <div class="tagline">Jornalismo de campo · Educação &amp; Tecnologia</div>
-  </div>
+  <nav class="main-nav">
+    <div class="container">
+      <ul>
+        <li><a href="#" class="active">Visita Técnica</a></li>
+        <li><a href="#">Itaipu</a></li>
+        <li><a href="#">Cataratas</a></li>
+        <li><a href="#">Educação</a></li>
+        <li><a href="#">Meio Ambiente</a></li>
+        <li><a href="#">Economia</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
 
-  <div class="rule-double"></div>
+<!-- ================= CONTEÚDO ================= -->
+<main class="container layout">
 
-  <!-- ================= MANCHETE ================= -->
-  <div class="kicker">Reportagem Especial <span>|</span> Visita Técnica</div>
+  <article class="article">
 
-  <h2 class="headline">Onde a engenharia aprende a conversar com a natureza</h2>
+    <div class="breadcrumb">
+      <a href="#">Início</a> › <a href="#">Educação</a> › Visita Técnica
+    </div>
 
-  <p class="subhead">
-    Em três dias de visita técnica a Foz do Iguaçu, estudantes trocaram a teoria das salas de aula
-    pelo rugido das Cataratas e pela escala monumental da usina de Itaipu
-  </p>
+    <span class="kicker">Reportagem Especial</span>
 
-  <div class="byline">
-    <span>Por [Seu Nome]</span>
-    <span>Foz do Iguaçu (PR)</span>
-    <span>[Data]</span>
-  </div>
+    <h1>Onde a engenharia aprende a conversar com a natureza</h1>
 
-  <!-- ================= FOTO PRINCIPAL ================= -->
-  <figure>
-    <div class="ph">Substitua por sua foto principal</div>
-    <figcaption>
-      <b>VISTA ESTRATÉGICA —</b> [Descreva aqui a imagem: vista da barragem de Itaipu,
-      das passarelas das Cataratas, do grupo de alunos etc.] <i>Foto: [crédito da foto]</i>
-    </figcaption>
-  </figure>
+    <p class="subhead">
+      Em três dias de visita técnica a Foz do Iguaçu, estudantes trocaram a teoria das salas de aula
+      pelo rugido das Cataratas e pela escala monumental da usina de Itaipu
+    </p>
 
-  <!-- ================= LEAD ================= -->
-  <p class="lead">
-    Foz do Iguaçu (PR) — O dia começa cedo no extremo oeste do Paraná. Antes das 7h, o cheiro de
-    terra molhada se mistura ao barulho dos ônibus que despejam turistas e estudantes na entrada
-    do Parque Nacional. É por ali que começa uma aula que nenhum slide seria capaz de reproduzir:
-    a visita técnica que levou [número] estudantes de [curso/instituição] a conhecer, de perto,
-    dois dos maiores símbolos da engenharia e da força da natureza no país — as Cataratas do
-    Iguaçu e a usina hidrelétrica de Itaipu.
-  </p>
+    <div class="byline">
+      <span>Por <strong>[Seu Nome]</strong></span>
+      <span>Foz do Iguaçu (PR)</span>
+      <span>08/12/2026 · 08h30</span>
+    </div>
 
-  <!-- ================= SEÇÃO 1 ================= -->
-  <div class="columns">
+    <div class="share">
+      <a href="#" aria-label="Compartilhar no Facebook">f</a>
+      <a href="#" aria-label="Compartilhar no X">X</a>
+      <a href="#" aria-label="Compartilhar no WhatsApp">W</a>
+      <a href="#" aria-label="Compartilhar no LinkedIn">in</a>
+    </div>
 
-    <h3>Itaipu: a escala que os números não explicam</h3>
+    <figure>
+      <div class="photo-placeholder">Substitua por sua foto principal</div>
+      <figcaption>
+        <b>VISTA ESTRATÉGICA —</b> [Descreva aqui a imagem: vista da barragem de Itaipu,
+        das passarelas das Cataratas, do grupo de alunos etc.] <i>Foto: [crédito]</i>
+      </figcaption>
+    </figure>
+
+    <p class="lead">
+      Foz do Iguaçu (PR) — O dia começa cedo no extremo oeste do Paraná. Antes das 7h, o cheiro de
+      terra molhada se mistura ao barulho dos ônibus que despejam turistas e estudantes na entrada
+      do Parque Nacional. É por ali que começa uma aula que nenhum slide seria capaz de reproduzir:
+      a visita técnica que levou [número] estudantes de [curso/instituição] a conhecer, de perto,
+      dois dos maiores símbolos da engenharia e da força da natureza no país — as Cataratas do
+      Iguaçu e a usina hidrelétrica de Itaipu.
+    </p>
+
+    <h2>Itaipu: a escala que os números não explicam</h2>
 
     <p>
-      O primeiro impacto não vem do som, mas do tamanho. Do mirante, o rio Paraná — que metros
-      antes corria largo e manso — desaparece dentro de uma parede de concreto de 196 metros de
-      altura e quase 8 quilômetros de extensão. Ali dentro funcionam 20 unidades geradoras que
-      somam 14 mil megawatts de potência instalada, número que faz de Itaipu a maior usina
-      hidrelétrica das Américas e uma das maiores do mundo.
+      O primeiro impacto não vem do som, mas do tamanho. Do mirante, o rio Paraná — que metros antes
+      corria largo e manso — desaparece dentro de uma parede de concreto de 196 metros de altura e
+      quase 8 quilômetros de extensão. Ali dentro funcionam 20 unidades geradoras que somam 14 mil
+      megawatts de potência instalada, número que faz de Itaipu a maior usina hidrelétrica das
+      Américas e uma das maiores do mundo.
     </p>
 
     <p>
@@ -368,8 +678,8 @@
       a usina é binacional: metade pertence ao Brasil, metade ao Paraguai. Responde por cerca de
       10% da energia consumida no Brasil e por mais de 80% da eletricidade do Paraguai. Durante a
       visita guiada, o grupo percorreu o interior da barragem, a casa de força e o vertedouro —
-      a estrutura capaz de escoar um volume de água equivalente a dezenas de Cataratas ao mesmo
-      tempo.
+      a estrutura capaz de escoar um volume de água equivalente ao de dezenas de Cataratas ao
+      mesmo tempo.
     </p>
 
     <p>
@@ -380,23 +690,17 @@
       Sete Quedas, um conjunto de cachoeiras que era considerado um dos maiores do planeta.
     </p>
 
-  </div>
+    <div class="pullquote">
+      “A gente lê que Itaipu produz 14 mil megawatts. Só entende o que isso significa quando sente o chão vibrar.”
+      <cite>[Nome do aluno ou do guia], [função/curso]</cite>
+    </div>
 
-  <!-- ================= CITAÇÃO ================= -->
-  <div class="pullquote">
-    <p>“A gente lê que Itaipu produz 14 mil megawatts. Só entende o que isso significa quando sente o chão vibrar.”</p>
-    <cite>[Nome do aluno ou do guia], [função/curso]</cite>
-  </div>
-
-  <!-- ================= SEÇÃO 2 ================= -->
-  <div class="columns">
-
-    <h3>Cataratas: 275 quedas e uma lição de humildade</h3>
+    <h2>Cataratas: 275 quedas e uma lição de humildade</h2>
 
     <p>
       Se Itaipu representa a natureza domesticada, o Parque Nacional do Iguaçu é o oposto. Com
       cerca de 185 mil hectares de Mata Atlântica preservada, a unidade de conservação é
-      Patrimônio Mundial da UNESCO desde 1986 e abriga uma das maiores quedas d'água do mundo:
+      Patrimônio Mundial da UNESCO desde 1986 e abriga uma das maiores quedas d’água do mundo:
       são 275 saltos ao longo de quase 3 quilômetros de extensão, com alturas que chegam a 80
       metros na Garganta do Diabo.
     </p>
@@ -409,27 +713,21 @@
       paciência do grupo.
     </p>
 
+    <figure>
+      <div class="photo-placeholder">Substitua por sua segunda foto</div>
+      <figcaption>
+        <b>REGISTRO —</b> [Descreva a imagem: grupo nas passarelas, vista da Garganta do Diabo,
+        placa de identificação da usina etc.] <i>Foto: [crédito]</i>
+      </figcaption>
+    </figure>
+
     <p>
       O contraste com a usina é inevitável: uma obra humana que move um país e um fenômeno
       natural que nenhuma obra conseguiria reproduzir. Segundo os professores que acompanharam a
       turma, é justamente essa comparação que transforma a visita em conteúdo.
     </p>
 
-  </div>
-
-  <!-- ================= FOTO SECUNDÁRIA ================= -->
-  <figure>
-    <div class="ph">Substitua por sua segunda foto</div>
-    <figcaption>
-      <b>REGISTRO —</b> [Descreva a imagem: grupo nas passarelas, vista da Garganta do Diabo,
-      placa de identificação da usina etc.] <i>Foto: [crédito da foto]</i>
-    </figcaption>
-  </figure>
-
-  <!-- ================= SEÇÃO 3 ================= -->
-  <div class="columns">
-
-    <h3>Três fronteiras, uma cidade que vive do turismo</h3>
+    <h2>Três fronteiras, uma cidade que vive do turismo</h2>
 
     <p>
       Foz do Iguaçu tem cerca de 260 mil habitantes e recebe mais de 1,5 milhão de visitantes por
@@ -445,7 +743,7 @@
       resumiu [nome do professor/orientador] durante a conversa com a turma.
     </p>
 
-    <h3>O que fica depois da viagem</h3>
+    <h2>O que fica depois da viagem</h2>
 
     <p>
       Na volta, o caderno cheio de anotações dividia espaço com as fotos. Mas o saldo da visita
@@ -460,40 +758,109 @@
       voltar com mais perguntas do que respostas.
     </p>
 
+    <div class="ficha">
+      <h3>Ficha da Visita</h3>
+      <dl>
+        <dt>Data</dt>
+        <dd>[dd/mm/aaaa a dd/mm/aaaa]</dd>
+
+        <dt>Local</dt>
+        <dd>Foz do Iguaçu (PR) — Usina Hidrelétrica de Itaipu, Parque Nacional do Iguaçu e Marco das Três Fronteiras</dd>
+
+        <dt>Objetivo</dt>
+        <dd>[Ex.: observar na prática os conteúdos de geração de energia, gestão ambiental e infraestrutura]</dd>
+
+        <dt>Participantes</dt>
+        <dd>[Número] alunos do curso de [curso], acompanhados por [nomes dos professores]</dd>
+
+        <dt>Instituições</dt>
+        <dd>Itaipu Binacional · ICMBio / Parque Nacional do Iguaçu · [outras]</dd>
+
+        <dt>Duração</dt>
+        <dd>[X] dias, com [X] horas de atividades técnicas e [X] horas de deslocamento</dd>
+      </dl>
+    </div>
+
+    <div class="tags">
+      <a href="#">#FozDoIguaçu</a>
+      <a href="#">#Itaipu</a>
+      <a href="#">#Cataratas</a>
+      <a href="#">#VisitaTécnica</a>
+      <a href="#">#Educação</a>
+      <a href="#">#MeioAmbiente</a>
+    </div>
+
+  </article>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+
+    <div class="side-box">
+      <h3>Leia também</h3>
+
+      <a class="side-card" href="#">
+        <span class="side-thumb"></span>
+        <span>
+          <strong>Itaipu bate recorde de geração de energia no ano</strong>
+          <span>Economia · há 2 horas</span>
+        </span>
+      </a>
+
+      <a class="side-card" href="#">
+        <span class="side-thumb"></span>
+        <span>
+          <strong>Parque Nacional do Iguaçu amplia programa de educação ambiental</strong>
+          <span>Meio Ambiente · há 5 horas</span>
+        </span>
+      </a>
+
+      <a class="side-card" href="#">
+        <span class="side-thumb"></span>
+        <span>
+          <strong>Turismo em Foz cresce e movimenta rede hoteleira</strong>
+          <span>Turismo · ontem</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="side-box">
+      <h3>Siga o Portal Foz</h3>
+      <div class="social-links">
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+
+  </aside>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#" class="logo" aria-label="Portal Foz — página inicial">
+        <span class="logo-mark"><span>F</span></span>
+        <span class="logo-type">
+          <strong>Portal</strong>
+          <small>FOZ</small>
+        </span>
+      </a>
+
+      <div class="footer-links">
+        <a href="#">Sobre</a>
+        <a href="#">Contato</a>
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Expediente</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 Portal Foz · Todos os direitos reservados · Conteúdo produzido para fins educacionais.
+    </div>
   </div>
-
-  <!-- ================= FICHA TÉCNICA ================= -->
-  <div class="ficha">
-    <h4>Ficha da Visita</h4>
-    <dl>
-      <dt>Data</dt>
-      <dd>[dd/mm/aaaa a dd/mm/aaaa]</dd>
-
-      <dt>Local</dt>
-      <dd>Foz do Iguaçu (PR) — Usina Hidrelétrica de Itaipu, Parque Nacional do Iguaçu e Marco das Três Fronteiras</dd>
-
-      <dt>Objetivo</dt>
-      <dd>[Ex.: observar na prática os conteúdos de geração de energia, gestão ambiental e infraestrutura]</dd>
-
-      <dt>Participantes</dt>
-      <dd>[Número] alunos do curso de [curso], acompanhados por [nomes dos professores]</dd>
-
-      <dt>Instituições visitadas</dt>
-      <dd>Itaipu Binacional · ICMBio / Parque Nacional do Iguaçu · [outras]</dd>
-
-      <dt>Duração</dt>
-      <dd>[X] dias, com [X] horas de atividades técnicas e [X] horas de deslocamento</dd>
-    </dl>
-  </div>
-
-  <!-- ================= RODAPÉ ================= -->
-  <div class="closing">
-    <span>Diário de Bordo · Edição Especial</span>
-    <span>Reportagem: [Seu Nome]</span>
-    <span>Foz do Iguaçu, [mês de ano]</span>
-  </div>
-
-</div>
+</footer>
 
 </body>
 </html>
