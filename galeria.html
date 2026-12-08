@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeria · Tour Gastronômico 3ºA | Escola Unidade Polo</title>
+<style>
+  :root {
+    --azul: #0B4F9C;
+    --azul-escuro: #083A73;
+    --amarelo: #FFD400;
+    --texto: #1A1A1A;
+    --cinza: #5F6368;
+    --borda: #E6E6E6;
+    --fundo: #F5F7FA;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 30px 20px 60px; }
+  a.voltar {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--azul);
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  a.voltar:hover { color: var(--amarelo); }
+  h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    color: var(--azul-escuro);
+    margin: 0 0 8px;
+    letter-spacing: -0.8px;
+    line-height: 1.1;
+  }
+  .sub { color: var(--cinza); font-size: 16px; margin: 0 0 34px; }
+  section {
+    margin-bottom: 44px;
+    scroll-margin-top: 20px;
+    background: #fff;
+    padding: 20px 22px;
+    border-radius: 8px;
+    border-top: 4px solid var(--amarelo);
+  }
+  section h2 {
+    font-size: 22px;
+    color: var(--azul);
+    border-left: 5px solid var(--amarelo);
+    padding-left: 12px;
+    margin: 0 0 6px;
+    line-height: 1.25;
+  }
+  section p { color: #444; font-size: 15px; margin: 0 0 16px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .foto {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    border: 1px solid #D8DEE6;
+    background:
+      repeating-linear-gradient(45deg, #EDF1F6, #EDF1F6 12px, #E2E8F0 12px, #E2E8F0 24px);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 14px;
+    color: #7A828C;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="voltar" href="index.html">← Voltar para a matéria</a>
+
+  <h1>Galeria · Tour Gastronômico</h1>
+  <p class="sub">Turma do 3ºA · Visita técnica a Foz do Iguaçu · 2026</p>
+
+  <section id="parada-1">
+    <h2>Parada 1 — Restaurante Típico Regional</h2>
+    <p>Pratos tradicionais da região e temperos locais.</p>
+    <div class="grid">
+      <div class="foto">Foto 1</div>
+      <div class="foto">Foto 2</div>
+      <div class="foto">Foto 3</div>
+    </div>
+  </section>
+
+  <section id="parada-2">
+    <h2>Parada 2 — Churrascaria da Fronteira</h2>
+    <p>Carnes, acompanhamentos e receitas da cultura local.</p>
+    <div class="grid">
+      <div class="foto">Foto 1</div>
+      <div class="foto">Foto 2</div>
+      <div class="foto">Foto 3</div>
+    </div>
+  </section>
+
+  <section id="parada-3">
+    <h2>Parada 3 — Café e Doces Locais</h2>
+    <p>Sobremesas e sabores que encerraram o dia da turma.</p>
+    <div class="grid">
+      <div class="foto">Foto 1</div>
+      <div class="foto">Foto 2</div>
+      <div class="foto">Foto 3</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
