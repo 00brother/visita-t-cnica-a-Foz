@@ -368,7 +368,7 @@
     color: var(--azul-escuro);
   }
 
-  /* ================= TOUR GASTRONÔMICO + GALERIA ================= */
+  /* ================= TOUR GASTRONÔMICO ================= */
   .tour-box {
     background: var(--fundo);
     border-radius: 6px;
@@ -389,7 +389,7 @@
 
   .tour-stops {
     list-style: none;
-    margin: 0 0 16px;
+    margin: 0;
     padding: 0;
     position: relative;
   }
@@ -444,38 +444,11 @@
     color: var(--cinza);
   }
 
-  .tour-photo-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+  .tour-photo-caption {
     font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--azul);
-    text-decoration: none;
-  }
-
-  .tour-photo-link:hover { color: var(--amarelo-escuro); }
-
-  .tour-gallery-btn {
-    display: block;
-    text-align: center;
-    background: var(--azul);
-    color: var(--branco);
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 12px 14px;
-    border-radius: 4px;
-    transition: .2s;
-  }
-
-  .tour-gallery-btn:hover {
-    background: var(--amarelo);
-    color: var(--azul-escuro);
+    color: var(--cinza);
+    font-style: italic;
+    margin: 4px 0 0;
   }
 
   /* ================= SIDEBAR ================= */
@@ -764,34 +737,32 @@
   <!-- ================= SIDEBAR ================= -->
   <aside class="sidebar">
 
-    <!-- TOUR GASTRONÔMICO + GALERIA -->
+    <!-- TOUR GASTRONÔMICO -->
     <div class="tour-box">
       <h3>Tour Gastronômico · Paradas</h3>
 
       <ul class="tour-stops">
         <li>
           <span class="tour-num">1</span>
-          <strong>Restaurante Típico Regional</strong>
-          <p>Pratos tradicionais da região e temperos locais.</p>
-          <a class="tour-photo-link" href="galeria.html#parada-1">Ver fotos →</a>
+          <strong>Café da Manhã no Hotel do Mufato</strong>
+          <p>Início do dia com um café da manhã reforçado no hotel, preparando a turma para a visita técnica.</p>
+          <p class="tour-photo-caption">Foto: Café da manhã no Hotel do Mufato</p>
         </li>
 
         <li>
           <span class="tour-num">2</span>
-          <strong>Churrascaria da Fronteira</strong>
-          <p>Carnes, acompanhamentos e receitas da cultura local.</p>
-          <a class="tour-photo-link" href="galeria.html#parada-2">Ver fotos →</a>
+          <strong>Almoço no Restaurante do Festival</strong>
+          <p>Pausa para o almoço no restaurante dentro do Festival Iguaçu Inova, com pratos variados e integração entre os alunos.</p>
+          <p class="tour-photo-caption">Foto: Almoço no restaurante do festival</p>
         </li>
 
         <li>
           <span class="tour-num">3</span>
-          <strong>Café e Doces Locais</strong>
-          <p>Sobremesas e sabores que encerraram o dia da turma.</p>
-          <a class="tour-photo-link" href="galeria.html#parada-3">Ver fotos →</a>
+          <strong>Jantar em Restaurante Típico à Beira da Estrada</strong>
+          <p>Encerramento do dia com um jantar em um restaurante típico da região, localizado à beira da estrada, saboreando a culinária local.</p>
+          <p class="tour-photo-caption">Foto: Jantar no restaurante típico à beira da estrada</p>
         </li>
       </ul>
-
-      <a class="tour-gallery-btn" href="galeria.html">Ver galeria completa</a>
     </div>
 
   </aside>
