@@ -191,23 +191,13 @@
   /* ================= FOTOS ================= */
   figure { margin: 0 0 26px; }
 
-  .photo-placeholder {
+  figure img {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    height: auto;
+    display: block;
     border-radius: 8px;
     border: 1px solid #D8DEE6;
-    background:
-      repeating-linear-gradient(45deg, #EDF1F6, #EDF1F6 12px, #E2E8F0 12px, #E2E8F0 24px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-    color: #7A828C;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    background: #EDF1F6;
   }
 
   figcaption {
@@ -407,7 +397,7 @@
 
   .tour-stops li {
     position: relative;
-    padding: 0 0 16px 40px;
+    padding: 0 0 18px 40px;
   }
 
   .tour-stops li:last-child { padding-bottom: 0; }
@@ -438,17 +428,20 @@
   }
 
   .tour-stops p {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-size: 12px;
     line-height: 1.45;
     color: var(--cinza);
   }
 
-  .tour-photo-caption {
-    font-size: 11px;
-    color: var(--cinza);
-    font-style: italic;
-    margin: 4px 0 0;
+  .tour-stops img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    border: 1px solid #D8DEE6;
+    background: #EDF1F6;
+    margin-top: 6px;
   }
 
   /* ================= SIDEBAR ================= */
@@ -554,7 +547,6 @@
 <header class="g1-header">
   <div class="container g1-top">
 
-    <!-- LOGO COLÉGIO UNIDADE POLO AQUI (CENTRALIZADA) -->
     <a href="#" class="g1-logo" aria-label="Colégio Unidade Polo — página inicial">
       <img src="logo.png" alt="Logo Unidade Polo">
     </a>
@@ -602,17 +594,19 @@
     </div>
 
     <figure>
-      <div class="photo-placeholder">Substitua por sua foto principal</div>
+      <img src="foto-principal-visita.jpg" alt="Turma do 3ºA reunida na entrada do Festival Iguaçu Inova">
       <figcaption>
-        <b>APRENDIZADO NA PRÁTICA —</b> [Descreva aqui a imagem: turma reunida na entrada do
-        Festival Iguaçu Inova, nos stands do evento, no Templo Budista etc.] <i>Foto: [crédito]</i>
+        <b>APRENDIZADO NA PRÁTICA —</b> Turma do 3ºA reunida na entrada do Festival Iguaçu Inova,
+        dando início ao dia de aprendizado e novas descobertas. <i>Foto: Colégio Unidade Polo</i>
       </figcaption>
     </figure>
 
     <p class="lead">
       Os alunos do 3ºA viveram um dia inesquecível e repleto de aprendizado! A turma realizou uma
       visita técnica a Foz do Iguaçu para participar do <strong>"Festival Iguaçu Inova"</strong>, um dos
-      maiores eventos de tecnologia, empreendedorismo e inovação da região.
+      maiores eventos de tecnologia, empreendedorismo e inovação da região. Acompanhados pelo
+      coordenador do curso técnico, <strong>Sérgio Rodrigo</strong>, os estudantes puderam vivenciar de perto
+      o ecossistema de inovação da região.
     </p>
 
     <h2>Vários mundos, um só festival</h2>
@@ -632,17 +626,18 @@
     </p>
 
     <figure>
-      <div class="photo-placeholder">Substitua pela foto do festival</div>
+      <img src="foto-festival-iguacu-inova.jpg" alt="Alunos do 3ºA nos stands e palcos do Festival Iguaçu Inova">
       <figcaption>
-        <b>FESTIVAL IGUAÇU INOVA —</b> [Descreva a imagem: alunos nos stands, palco de palestras,
-        interação com expositores etc.] <i>Foto: [crédito]</i>
+        <b>FESTIVAL IGUAÇU INOVA —</b> Alunos do 3ºA circulando pelos stands e espaços do festival,
+        conhecendo expositores, startups e novas tecnologias apresentadas durante o evento.
+        <i>Foto: Colégio Unidade Polo</i>
       </figcaption>
     </figure>
 
     <div class="pullquote">
       “Conhecer de perto o Festival Iguaçu Inova mostrou aos nossos alunos que inovação não é
       assunto distante — ela começa na curiosidade de cada um.”
-      <cite>[Nome do professor/orientador], [função]</cite>
+      <cite>Sérgio Rodrigo, coordenador do curso técnico</cite>
     </div>
 
     <h2>Templo Budista: cultura, natureza e integração</h2>
@@ -661,10 +656,11 @@
     </p>
 
     <figure>
-      <div class="photo-placeholder">Substitua pela foto do Templo Budista</div>
+      <img src="foto-templo-budista.jpg" alt="Turma do 3ºA em frente à estátua de Buda no Templo Budista">
       <figcaption>
-        <b>CULTURA E CONTEMPLAÇÃO —</b> [Descreva a imagem: turma em frente à estátua de Buda,
-        jardins do templo, momento de integração etc.] <i>Foto: [crédito]</i>
+        <b>CULTURA E CONTEMPLAÇÃO —</b> Turma do 3ºA em frente à estátua de Buda, nos jardins do
+        Templo Budista, em um momento de integração e contato com a cultura oriental.
+        <i>Foto: Colégio Unidade Polo</i>
       </figcaption>
     </figure>
 
@@ -706,13 +702,13 @@
         <dd>[dd/mm/aaaa]</dd>
 
         <dt>Local</dt>
-        <dd>Foz do Iguaçu (PR) — Festival Iguaçu Inova, Templo Budista e [restaurante/local do tour gastronômico]</dd>
+        <dd>Foz do Iguaçu (PR) — Festival Iguaçu Inova, Templo Budista e restaurante típico à beira da estrada</dd>
 
         <dt>Objetivo</dt>
         <dd>Ampliar repertório cultural e aproximar os alunos das tendências de tecnologia, empreendedorismo e inovação</dd>
 
         <dt>Participantes</dt>
-        <dd>Alunos do 3ºA, acompanhados por [nomes dos professores]</dd>
+        <dd>Alunos do 3ºA, acompanhados pelo coordenador do curso técnico Sérgio Rodrigo</dd>
 
         <dt>Instituições</dt>
         <dd>Colégio Unidade Polo · Festival Iguaçu Inova · Templo Budista de Foz do Iguaçu</dd>
@@ -737,7 +733,6 @@
   <!-- ================= SIDEBAR ================= -->
   <aside class="sidebar">
 
-    <!-- TOUR GASTRONÔMICO -->
     <div class="tour-box">
       <h3>Tour Gastronômico · Paradas</h3>
 
@@ -745,22 +740,22 @@
         <li>
           <span class="tour-num">1</span>
           <strong>Café da Manhã no Hotel do Mufato</strong>
-          <p>Início do dia com um café da manhã reforçado no hotel, preparando a turma para a visita técnica.</p>
-          <p class="tour-photo-caption">Foto: Café da manhã no Hotel do Mufato</p>
+          <p>Início do dia com um café da manhã reforçado no Hotel do Mufato, preparando a turma para a visita técnica.</p>
+          <img src="cafe-da-manha-hotel-mufato.jpg" alt="Café da manhã no Hotel do Mufato">
         </li>
 
         <li>
           <span class="tour-num">2</span>
           <strong>Almoço no Restaurante do Festival</strong>
           <p>Pausa para o almoço no restaurante dentro do Festival Iguaçu Inova, com pratos variados e integração entre os alunos.</p>
-          <p class="tour-photo-caption">Foto: Almoço no restaurante do festival</p>
+          <img src="almoco-restaurante-festival.jpg" alt="Almoço no restaurante do Festival Iguaçu Inova">
         </li>
 
         <li>
           <span class="tour-num">3</span>
           <strong>Jantar em Restaurante Típico à Beira da Estrada</strong>
-          <p>Encerramento do dia com um jantar em um restaurante típico da região, localizado à beira da estrada, saboreando a culinária local.</p>
-          <p class="tour-photo-caption">Foto: Jantar no restaurante típico à beira da estrada</p>
+          <p>Encerramento do dia com um jantar em restaurante típico da região, localizado à beira da estrada, saboreando a culinária local.</p>
+          <img src="jantar-restaurante-tipico-estrada.jpg" alt="Jantar em restaurante típico à beira da estrada">
         </li>
       </ul>
     </div>
@@ -774,7 +769,6 @@
   <div class="container">
     <div class="footer-inner">
       
-      <!-- LOGO COLÉGIO UNIDADE POLO AQUI (RODAPÉ) -->
       <a href="#" class="footer-logo" aria-label="Colégio Unidade Polo — página inicial">
         <img src="logo.png" alt="Logo Unidade Polo">
       </a>
