@@ -49,7 +49,6 @@
     min-height: 86px;
   }
 
-  .g1-menu-btn,
   .g1-search-btn {
     border: 0;
     background: transparent;
@@ -63,9 +62,8 @@
     padding: 8px 0;
   }
 
-  .g1-menu-btn { justify-self: start; }
-
   .g1-search-btn {
+    grid-column: 3;
     justify-self: end;
     width: 42px;
     height: 42px;
@@ -74,14 +72,13 @@
     background: var(--fundo);
   }
 
-  .g1-menu-btn:hover,
   .g1-search-btn:hover { color: var(--azul); }
 
-  .g1-menu-btn svg,
   .g1-search-btn svg { width: 22px; height: 22px; }
 
   /* LOGO CENTRALIZADA NO HEADER */
   .g1-logo {
+    grid-column: 2;
     justify-self: center;
     display: inline-flex;
     align-items: center;
@@ -89,7 +86,7 @@
   }
 
   .g1-logo img {
-    height: 60px; /* Altura ajustada para a logo com texto */
+    height: 60px;
     width: auto;
     max-width: 100%;
     object-fit: contain;
@@ -612,8 +609,7 @@
 
   @media (max-width: 640px) {
     .g1-top { min-height: 64px; }
-    .g1-menu-btn span { display: none; }
-    .g1-logo img { height: 44px; } /* Ajuste para telas pequenas */
+    .g1-logo img { height: 44px; }
     .g1-search-btn { width: 38px; height: 38px; }
     h1 { letter-spacing: -0.8px; }
     .lead { font-size: 18px; }
@@ -631,13 +627,6 @@
 <!-- ================= HEADER ESTILO G1 ================= -->
 <header class="g1-header">
   <div class="container g1-top">
-
-    <button class="g1-menu-btn" type="button" aria-label="Abrir menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <path d="M4 7h16M4 12h16M4 17h16"/>
-      </svg>
-      <span>Menu</span>
-    </button>
 
     <!-- LOGO UNIDADE POLO AQUI (CENTRALIZADA) -->
     <a href="#" class="g1-logo" aria-label="Escola Unidade Polo — página inicial">
@@ -657,11 +646,6 @@
     <div class="container">
       <ul>
         <li><a href="#" class="active">Visita Técnica</a></li>
-        <li><a href="#">3ºA</a></li>
-        <li><a href="#">Inovação</a></li>
-        <li><a href="#">Cultura</a></li>
-        <li><a href="#">Gastronomia</a></li>
-        <li><a href="#">Galeria</a></li>
       </ul>
     </div>
   </nav>
